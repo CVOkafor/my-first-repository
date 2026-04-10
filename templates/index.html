@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Financial Planner</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1>💰 AI Financial Planner</h1>
+      <p class="subtitle">
+        Upload your financial statements and get a personalized health report
+        with an actionable improvement plan — powered by Claude.
+      </p>
+    </header>
+
+    <!-- Upload Form -->
+    <section class="card" id="upload-section">
+      <h2>Upload Your Statements</h2>
+      <p class="hint">
+        Accepted formats: <strong>PDF, CSV, TXT, PNG, JPG</strong>. You can upload
+        multiple files across different account types. Your files are analyzed and
+        then immediately deleted from our servers.
+      </p>
+
+      <div id="file-list">
+        <!-- Dynamic file rows added by JS -->
+      </div>
+
+      <button type="button" class="btn btn-secondary" id="add-file-btn">
+        + Add Another Statement
+      </button>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="analyze-btn">
+          Analyze My Finances
+        </button>
+      </div>
+    </section>
+
+    <!-- Status & Results -->
+    <section class="card hidden" id="results-section">
+      <div id="status-bar">
+        <span class="spinner"></span>
+        <span id="status-text">Starting…</span>
+      </div>
+
+      <div id="analysis-output" class="markdown-body hidden"></div>
+
+      <div class="actions hidden" id="result-actions">
+        <button type="button" class="btn btn-secondary" id="reset-btn">
+          Start Over
+        </button>
+        <button type="button" class="btn btn-primary" id="copy-btn">
+          Copy Report
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Account-type selector template (cloned by JS) -->
+  <template id="file-row-template">
+    <div class="file-row">
+      <div class="file-input-wrap">
+        <label>Statement file</label>
+        <input type="file" class="file-input"
+               accept=".pdf,.csv,.txt,.png,.jpg,.jpeg" required />
+      </div>
+      <div class="account-type-wrap">
+        <label>Account type</label>
+        <select class="account-type-select">
+          <option value="checking">Checking</option>
+          <option value="savings">Savings</option>
+          <option value="credit_card">Credit Card</option>
+          <option value="retirement">Retirement (401k / IRA)</option>
+          <option value="investment">Investment / Brokerage</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <button type="button" class="remove-btn" title="Remove">✕</button>
+    </div>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

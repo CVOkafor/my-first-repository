@@ -1,0 +1,212 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f0f4f8;
+  color: #1a202c;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+/* ── Layout ───────────────────────────────────────────────── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+header { text-align: center; }
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.subtitle {
+  margin-top: .5rem;
+  color: #718096;
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: .75rem;
+  color: #2d3748;
+}
+
+.hint {
+  font-size: .9rem;
+  color: #718096;
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+/* ── File rows ────────────────────────────────────────────── */
+#file-list { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1rem; }
+
+.file-row {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-end;
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: .75rem 1rem;
+}
+
+.file-input-wrap { flex: 1 1 auto; }
+.account-type-wrap { flex: 0 0 200px; }
+
+.file-row label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: .3rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.file-input {
+  width: 100%;
+  font-size: .9rem;
+  color: #2d3748;
+}
+
+.account-type-select {
+  width: 100%;
+  padding: .45rem .6rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: .9rem;
+  background: #fff;
+  color: #2d3748;
+}
+
+.remove-btn {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  color: #a0aec0;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: .25rem .4rem;
+  border-radius: 4px;
+  transition: color .15s, background .15s;
+}
+.remove-btn:hover { color: #e53e3e; background: #fff5f5; }
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.actions { display: flex; gap: .75rem; justify-content: flex-end; margin-top: 1.25rem; }
+
+.btn {
+  padding: .6rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s, transform .1s;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.btn-primary  { background: #3182ce; color: #fff; }
+.btn-primary:hover:not(:disabled)  { background: #2b6cb0; }
+.btn-secondary { background: #e2e8f0; color: #2d3748; }
+.btn-secondary:hover:not(:disabled) { background: #cbd5e0; }
+
+/* ── Status bar ───────────────────────────────────────────── */
+#status-bar {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .95rem;
+  color: #4a5568;
+  margin-bottom: 1rem;
+}
+
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid #e2e8f0;
+  border-top-color: #3182ce;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  flex-shrink: 0;
+}
+.spinner.done { animation: none; border-color: #48bb78; border-top-color: #48bb78; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Analysis output (markdown) ───────────────────────────── */
+#analysis-output {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1.25rem;
+  line-height: 1.7;
+  color: #2d3748;
+  white-space: pre-wrap;
+  font-family: inherit;
+}
+
+/* Minimal markdown rendering */
+#analysis-output h1, #analysis-output h2 {
+  font-weight: 700;
+  margin: 1.25rem 0 .5rem;
+  color: #1a202c;
+}
+#analysis-output h1 { font-size: 1.4rem; }
+#analysis-output h2 { font-size: 1.15rem; border-bottom: 1px solid #e2e8f0; padding-bottom: .3rem; }
+#analysis-output h3 { font-size: 1rem; font-weight: 600; margin: 1rem 0 .4rem; }
+#analysis-output p  { margin-bottom: .75rem; }
+#analysis-output ul, #analysis-output ol { padding-left: 1.4rem; margin-bottom: .75rem; }
+#analysis-output li { margin-bottom: .3rem; }
+#analysis-output strong { font-weight: 600; }
+#analysis-output code {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: .1rem .35rem;
+  font-size: .87rem;
+  font-family: "SF Mono", "Fira Code", monospace;
+}
+#analysis-output blockquote {
+  border-left: 3px solid #3182ce;
+  padding-left: .75rem;
+  color: #718096;
+  margin: .75rem 0;
+}
+
+/* ── Utilities ────────────────────────────────────────────── */
+.hidden { display: none !important; }
+
+/* ── Error toast ──────────────────────────────────────────── */
+.error-msg {
+  background: #fff5f5;
+  border: 1px solid #fc8181;
+  border-radius: 8px;
+  padding: .75rem 1rem;
+  color: #c53030;
+  font-size: .9rem;
+  margin-top: .75rem;
+}
+
+@media (max-width: 600px) {
+  .file-row { flex-wrap: wrap; }
+  .account-type-wrap { flex: 1 1 100%; }
+  header h1 { font-size: 1.7rem; }
+}
